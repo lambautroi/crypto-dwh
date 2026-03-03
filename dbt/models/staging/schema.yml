@@ -1,0 +1,27 @@
+﻿version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: crypto_prices
+        columns:
+          - name: coin_id
+            tests: [not_null]
+          - name: ingestion_date
+            tests: [not_null]
+          - name: raw_json
+            tests: [not_null]
+
+models:
+  - name: stg_crypto_prices
+    description: Flatten JSON thô thành các cột số
+    columns:
+      - name: coin_id
+        tests: [not_null]
+      - name: ingestion_date
+        tests: [not_null]
+      - name: price
+        tests: [not_null]
+      - name: market_cap
+        tests: [not_null]

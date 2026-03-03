@@ -1,0 +1,38 @@
+﻿version: 2
+
+models:
+  - name: dim_coin
+    description: Thông tin cơ bản của từng coin
+    columns:
+      - name: coin_id
+        tests: [unique, not_null]
+      - name: symbol
+        tests: [not_null]
+      - name: first_seen_date
+        tests: [not_null]
+
+  - name: fact_daily_prices
+    description: Giá / volume / market cap theo từng ngày
+    columns:
+      - name: coin_id
+        tests: [not_null]
+      - name: date
+        tests: [not_null]
+      - name: price
+        tests: [not_null]
+
+  - name: daily_top_volume
+    description: Top 10 coins volume cao nhất mỗi ngày
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: coin_id
+        tests: [not_null]
+
+  - name: 7_day_volatility
+    description: Độ biến động 7 ngày của mỗi coin
+    columns:
+      - name: date
+        tests: [not_null]
+      - name: coin_id
+        tests: [not_null]
